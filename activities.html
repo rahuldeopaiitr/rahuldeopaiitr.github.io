@@ -1,179 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Activities — Rahul Deopa</title>
-<meta name="description" content="Training, workshops, talks, awards, responsibilities and extracurricular life of Rahul Deopa, PhD Scholar, IIT Roorkee.">
-<link rel="icon" type="image/png" href="assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Co-curricular — Rahul Deopa</title>
+<meta name="description" content="Sports, music, culture and organising work of Rahul Deopa at IIT Roorkee.">
+<link rel="icon" href="assets/images/favicon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<link rel="stylesheet" href="assets/css/patch.css">
+<link rel="stylesheet" href="assets/css/rd.css">
 </head>
 <body>
-<a class="skip" href="#activities">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <nav class="nav">
-    <a class="brand" href="index.html"><img src="assets/logo.png" alt="RD logo"><span class="brand-txt"><b>Rahul Deopa</b><em>PhD Scholar · Water Resources</em></span></a>
-    <ul class="menu" id="menu">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="index.html#research">Research</a></li>
-      <li><a href="index.html#publications">Publications</a></li>
-      <li><a href="index.html#projects">Projects</a></li>
-      <li><a href="activities.html" aria-current="page">Activities</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
+<header class="site-header" id="header">
+  <div class="wrap header-in">
+    <div class="brand">
+      <a class="brand-building" href="https://www.iitr.ac.in/" target="_blank" rel="noopener" aria-label="Indian Institute of Technology Roorkee (opens in a new tab)" title="Indian Institute of Technology Roorkee">
+        <img class="building" src="assets/images/iitr-building.png" alt="IIT Roorkee main building" style="height:44px;width:auto;display:block">
+      </a>
+      <a class="brand-home" href="index.html" aria-label="Rahul Deopa, PhD Research Scholar, IIT Roorkee (home)">
+        <img class="logo" src="assets/images/rd-logo.png" alt="RD monogram" style="height:40px;width:auto;display:block">
+        <span class="rule"></span>
+        <span class="sub"><span class="who">Rahul Deopa</span>PhD Research Scholar, WRD&amp;M<b>IIT Roorkee</b></span>
+      </a>
+    </div>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <ul class="nav" id="nav">
+      <li><a class="top" href="index.html">Home</a></li>
+      <li><a class="top" href="about.html">About</a></li>
+      <li class="has-menu">
+        <button class="top" aria-expanded="false">Research <svg class="caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg></button>
+        <ul class="dropdown">
+          <li><a href="research.html">Research &amp; HyEco</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="projects.html">Projects &amp; Datasets</a></li>
+        </ul>
+      </li>
+      <li><a class="top" href="conferences.html">Conferences</a></li>
+      <li class="has-menu">
+        <button class="top" aria-expanded="false" aria-current="page">Activities <svg class="caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg></button>
+        <ul class="dropdown">
+          <li><a href="training.html">Training &amp; Teaching</a></li>
+          <li><a href="activities.html" aria-current="page">Co-curricular</a></li>
+        </ul>
+      </li>
+      <li><a class="top" href="gallery.html">Gallery</a></li>
+      <li><a class="top" href="contact.html">Contact</a></li>
     </ul>
-    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">MENU</button>
-  </nav>
+  </div>
 </header>
 
-<!-- CO-CURRICULAR SLIDER -->
-<section id="activities">
+<main id="main">
+<section class="page-hero">
   <div class="wrap">
-    <a class="backlink" href="index.html">← Back to home</a>
-    <p class="eyebrow">Beyond the Lab · Sports · Music · Culture</p>
-    <h2 style="margin-bottom:22px;">Activities</h2>
-    <div class="slider-wrap js-slider" data-shuffle="true">
-      <div class="slider">
-        <div class="slider-track">
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-01.jpg" alt="With IIT Roorkee's Institute Cricket Team"></div><div class="cap"><span class="t">With IIT Roorkee's Institute Cricket Team</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-02.jpg" alt="With IIT Roorkee's Institute Cricket Team"></div><div class="cap"><span class="t">With IIT Roorkee's Institute Cricket Team</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-03.jpg" alt="Champions — Sangram 2025 Cricket, IIT Roorkee"></div><div class="cap"><span class="t">Champions — Sangram 2025 Cricket, IIT Roorkee</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-04.jpg" alt="Champions — Sangram 2025 Cricket, IIT Roorkee"></div><div class="cap"><span class="t">Champions — Sangram 2025 Cricket, IIT Roorkee</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-05.jpg" alt="Representing IIT Roorkee — Inter-IIT Sports Meet (Cricket)"></div><div class="cap"><span class="t">Representing IIT Roorkee — Inter-IIT Sports Meet (Cricket)</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-06.jpg" alt="Representing IIT Roorkee — Inter-IIT Sports Meet (Cricket)"></div><div class="cap"><span class="t">Representing IIT Roorkee — Inter-IIT Sports Meet (Cricket)</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-07.jpg" alt="Bhawan Day — flute &amp; drum performance, IIT Roorkee"></div><div class="cap"><span class="t">Bhawan Day — flute &amp; drum performance, IIT Roorkee</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-08.jpg" alt="Bhawan Day musical performance, IIT Roorkee"></div><div class="cap"><span class="t">Bhawan Day musical performance, IIT Roorkee</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-09.jpg" alt="Cultural Night — Roorkee Water Conclave (RWC) 2026"></div><div class="cap"><span class="t">Cultural Night — Roorkee Water Conclave (RWC) 2026</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-10.jpg" alt="Cultural Night — Roorkee Water Conclave (RWC) 2026"></div><div class="cap"><span class="t">Cultural Night — Roorkee Water Conclave (RWC) 2026</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-11.jpg" alt="Cultural Night — Roorkee Water Conclave (RWC) 2026"></div><div class="cap"><span class="t">Cultural Night — Roorkee Water Conclave (RWC) 2026</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-12.jpg" alt="Musical performance, IIT Roorkee"></div><div class="cap"><span class="t">Musical performance, IIT Roorkee</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-13.jpg" alt="Musical performance, IIT Roorkee"></div><div class="cap"><span class="t">Musical performance, IIT Roorkee</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-14.jpg" alt="Uttarakhand Diwas 2024 — cultural night, IIT Roorkee"></div><div class="cap"><span class="t">Uttarakhand Diwas 2024 — cultural night, IIT Roorkee</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-15.jpg" alt="Uttarakhand Diwas 2024 — cultural performance, IIT Roorkee"></div><div class="cap"><span class="t">Uttarakhand Diwas 2024 — cultural performance, IIT Roorkee</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-16.jpg" alt="Uttarakhand Diwas 2024 — cultural performance, IIT Roorkee"></div><div class="cap"><span class="t">Uttarakhand Diwas 2024 — cultural performance, IIT Roorkee</span></div></div>
-          <div class="slide"><div class="stage"><img src="assets/activities/cocurricular-17.jpg" alt="Uttarakhand Diwas 2024 — organising team, IIT Roorkee"></div><div class="cap"><span class="t">Uttarakhand Diwas 2024 — organising team, IIT Roorkee</span></div></div>
-        </div>
-        <button class="slider-btn prev" type="button" aria-label="Previous">&lsaquo;</button>
-        <button class="slider-btn next" type="button" aria-label="Next">&rsaquo;</button>
-      </div>
-      <div class="slider-dots"></div>
+    <p class="crumb"><a href="index.html">Home</a> / Activities / Co-curricular</p>
+    <h1>Co-curricular</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="metrics" style="margin-bottom:32px">
+      <div class="metric"><b>2</b><span>Inter-IIT Sports Meets (cricket)</span></div>
+      <div class="metric"><b>Gold</b><span>Cricket, Sangram 2025</span></div>
+      <div class="metric"><b>3</b><span>Conferences &amp; workshops co-organised</span></div>
+      <div class="metric"><b>3</b><span>Stages for flute &amp; percussion: Bhawan Day, Uttarakhand Diwas, RWC</span></div>
+    </div>
+    <div class="section-head"><h2>Beyond the lab, in pictures</h2>
+      <p>Click any photo to enlarge it. More in the <a href="gallery.html">Gallery</a>.</p></div>
+    <div class="gallery-grid photo-grid" data-gallery="cc" data-limit="8"></div>
+    <div class="see-more-row">
+      <a class="btn-see-more" href="gallery-cocurricular.html">See all photos
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- TRAINING & TEACHING -->
-<section>
+<section class="section tint">
   <div class="wrap">
-    <p class="eyebrow">§ 01 — Training, Talks &amp; Certifications</p>
-    <div class="about-grid">
+    <div class="section-head"><h2>Sports</h2></div>
+    <ul class="timeline">
+      <li><span class="when">December 2025</span><h3>Institute Cricket Squad &mdash; represented IIT Roorkee at the 58th Inter-IIT Sports Meet, IIT Hyderabad</h3></li>
+      <li><span class="when">September 2025</span><h3>Gold Medal, Cricket &mdash; Sangram Annual Sports Fest, IIT Roorkee</h3></li>
+      <li><span class="when">March&ndash;April 2025</span><h3>Inter-Bhawan Sports Tournament 2024&ndash;25, IIT Roorkee</h3><p>Multiple sports events</p></li>
+      <li><span class="when">February 2025</span><h3>Captain, Hostel Cricket Team &mdash; Inter-Bhawan Sports Meet, Institute Sports Council, IIT Roorkee</h3></li>
+      <li><span class="when">December 2024</span><h3>Institute Cricket Squad &mdash; represented IIT Roorkee at the 57th Inter-IIT Sports Meet, Kanpur</h3></li>
+      <li><span class="when">March 2024</span><h3>Sangram 2024 Annual Sports Fest, IIT Roorkee</h3></li>
+      <li><span class="when">September 2016</span><h3>Organiser, cricket event &mdash; GARJANA Annual Sports Meet, Seemant Institute of Technology</h3></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cols">
       <div>
-        <div class="cv-block">
-          <h3>Training Conducted</h3>
-          <div class="cv-item"><span class="yr">2024</span><span class="txt">2-month training, “Water, Built Environment &amp; Emergency Preparedness” — for Odisha State engineers, National Health Mission (Mar–May 2024)</span></div>
-          <div class="cv-item"><span class="yr">2023</span><span class="txt">Hands-on session, “1D–2D coupled flood model set-up using MIKE+” — RASTER-2023, IIT Roorkee</span></div>
-        </div>
-        <div class="cv-block">
-          <h3>Workshops Attended</h3>
-          <div class="cv-item"><span class="yr">2024</span><span class="txt">“Urban Flood Modelling in a Changing Climate” — one-week course, BITS Pilani-Hyderabad</span></div>
-          <div class="cv-item"><span class="yr">2023</span><span class="txt">“Water Quality &amp; its Interlinkages with Sustainable Development” — WRD&amp;M, IIT Roorkee</span></div>
-          <div class="cv-item"><span class="yr">2023</span><span class="txt">Research Scholar Day (Jal Utkarsh) — WRD&amp;M, IIT Roorkee</span></div>
-        </div>
-        <div class="cv-block">
-          <h3>Teaching &amp; Special Lectures</h3>
-          <div class="cv-item"><span class="yr">2025</span><span class="txt">Professional training for L&amp;T engineers, “Flood Risk Analysis Program” — Chennai HQ</span></div>
-          <div class="cv-item"><span class="yr">2024–25</span><span class="txt">Teaching Assistant, “Drinking-Water &amp; Sanitation Sustainability (WRN-507)” — IIT Roorkee</span></div>
-        </div>
+        <h3>Music &amp; culture</h3>
+        <ul>
+          <li><span class="yr">2026</span>Cultural Night, Roorkee Water Conclave (RWC) 2026 &mdash; flute and percussion</li>
+          <li><span class="yr">2024</span>Core committee, Uttarakhand Diwas (25th State Foundation Day) cultural celebrations, IIT Roorkee</li>
+          <li><span class="yr">&nbsp;</span>Bhawan Day performances &mdash; flute (bansuri) and drums, IIT Roorkee</li>
+        </ul>
       </div>
       <div>
-        <div class="cv-block">
-          <h3>Certifications</h3>
-          <div class="cv-item"><span class="txt">Computational Tools for Climate Science (2024/25) — Climatematch Academy</span></div>
-          <div class="cv-item"><span class="txt">MIKE FLOOD: Getting Started with Flood Modelling — DHI</span></div>
-          <div class="cv-item"><span class="txt">MIKE ECO Lab: Water Quality &amp; Ecological Modelling — DHI</span></div>
-          <div class="cv-item"><span class="txt">Modelling of Water Supply Systems — DHI</span></div>
-          <div class="cv-item"><span class="txt">MIKE+: Water Distribution Modelling — DHI</span></div>
-          <div class="cv-item"><span class="txt">Big Data Applications in Water Resources &amp; Hydro-Informatics — Ministry of Jal Shakti</span></div>
-          <div class="cv-item"><span class="txt">Introduction to Python for the Water Resources Sector — Ministry of Jal Shakti</span></div>
-        </div>
+        <h3>Councils, clubs &amp; editorial</h3>
+        <ul>
+          <li><span class="yr">2024&ndash;25</span>Bhawan and Cultural Council Member, Vigyan Bhawan, IIT Roorkee (Aug 2024 &ndash; Nov 2025)</li>
+          <li><span class="yr">2022</span>Committee Member, Post Graduate Club, NIT Kurukshetra</li>
+          <li><span class="yr">2018</span>Event Coordinator, ABACUS college fest, Seemant Institute of Technology</li>
+          <li><span class="yr">2015&ndash;16</span>Student Editor, college annual magazine, Seemant Institute of Technology</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- RECOGNITION & SERVICE -->
-<section>
+<section class="section tint">
   <div class="wrap">
-    <p class="eyebrow">§ 02 — Awards &amp; Responsibilities</p>
-    <div class="about-grid">
+    <div class="section-head"><h2>Organising &amp; field work</h2></div>
+    <ul class="timeline">
+      <li><span class="when">23&ndash;25 February 2026</span><h3>Organising team &mdash; Roorkee Water Conclave (RWC) 2026</h3><p>IIT Roorkee and National Institute of Hydrology</p></li>
+      <li><span class="when">18&ndash;20 January 2024</span><h3>Organising team &mdash; International Conference on Future of Water Resources (ICFWR-2024)</h3><p>Indian Water Resources Society and WRD&amp;M, IIT Roorkee</p></li>
+      <li><span class="when">September 2023</span><h3>Organising team &mdash; RASTER-2023 seven-day workshop</h3><p>Recent Advances in Satellite-based Technologies for monitoring hydroclimatological Extremes, WRD&amp;M, IIT Roorkee</p></li>
+      <li><span class="when">July 2023</span><h3>Field visits to the Yamuna floodplain during the 2023 Delhi floods</h3><p>Situation assessment and field data collection. <a href="gallery-field.html" style="color:var(--blue-600)">See the photographs</a>.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img class="emblem" src="assets/images/rd-logo.png" alt="">
       <div>
-        <div class="cv-block">
-          <h3>Awards &amp; Achievements</h3>
-          <div class="cv-item"><span class="yr">2024</span><span class="txt">Best Paper Award — Young Leaders Conclave 2024, NDMA, New Delhi</span></div>
-          <div class="cv-item"><span class="yr">2023</span><span class="txt">Travel Grant, WMO &amp; UNESCO — ICRC-CORDEX 2023, Trieste, Italy</span></div>
-          <div class="cv-item"><span class="yr">2024</span><span class="txt">Travel Grant — “Urban Flood Modelling in a Changing Climate”, BITS Pilani-Hyderabad</span></div>
-          <div class="cv-item"><span class="yr">2023</span><span class="txt">Junior Research Fellowship — DST-sponsored project, IIT Roorkee</span></div>
-          <div class="cv-item"><span class="yr">2020</span><span class="txt">MHRD Fellowship — M.Tech, NIT Kurukshetra</span></div>
-          <div class="cv-item"><span class="yr">2019/20</span><span class="txt">Qualified GATE (Civil Engineering)</span></div>
-        </div>
-      </div>
-      <div>
-        <div class="cv-block">
-          <h3>Additional Responsibilities</h3>
-          <div class="cv-item"><span class="yr">2026</span><span class="txt">Organising team — Roorkee Water Conclave (RWC) 2026, IIT Roorkee &amp; NIH</span></div>
-          <div class="cv-item"><span class="yr">2024</span><span class="txt">Core committee — Uttarakhand Diwas (25th State Foundation Day) cultural celebrations, IIT Roorkee</span></div>
-          <div class="cv-item"><span class="yr">2024</span><span class="txt">Organising team — Int. Conference on Future of Water Resources (ICFWR-2024), IIT Roorkee</span></div>
-          <div class="cv-item"><span class="yr">2023</span><span class="txt">Organising team — RASTER-2023 workshop, WRD&amp;M, IIT Roorkee</span></div>
-          <div class="cv-item"><span class="yr">2023</span><span class="txt">Field data collection — multiple Yamuna floodplain visits during the 2023 Delhi floods</span></div>
-          <div class="cv-item"><span class="yr">2025</span><span class="txt">Captain, Hostel Cricket Team — Inter-Bhawan Sports Meet, IIT Roorkee</span></div>
+        <h3>Rahul Deopa</h3>
+        <p>PhD Research Scholar, Climate Research and Water Lab (CRaWL)<br>Department of Water Resources Development and Management<br>Indian Institute of Technology Roorkee, Uttarakhand 247667, India</p>
+        <div class="socials">
+          <a data-net="scholar" href="https://scholar.google.com/citations?hl=en&amp;user=qx3Ynx4AAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><img src="assets/images/social/google-scholar.jpg" alt="Google Scholar"></a>
+          <a data-net="orcid" href="https://orcid.org/0009-0009-0060-3227" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><img src="assets/images/social/ORCID_iD.jpg" alt="ORCID"></a>
+          <a data-net="linkedin" href="https://www.linkedin.com/in/rahuldeopaiitr/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img src="assets/images/social/linkedin.jpg" alt="LinkedIn"></a>
+          <a data-net="github" href="https://github.com/rahuldeopaiitr" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><img src="assets/images/social/github.svg" alt="GitHub"></a>
+          <a data-net="lab" href="https://crawl-iitroorkee.github.io/" target="_blank" rel="noopener" aria-label="CRaWL lab website" title="CRaWL lab website"><img src="assets/images/social/crawl.jpg" alt="CRaWL lab website"></a>
+          <a data-net="email" href="mailto:rahul_d@wr.iitr.ac.in" aria-label="Email" title="Email"><img src="assets/images/social/email.jpg" alt="Email"></a>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- EXTRACURRICULAR -->
-<section>
-  <div class="wrap">
-    <p class="eyebrow">§ 03 — Extracurricular</p>
-    <div class="about-grid">
-      <div>
-        <div class="cv-block">
-          <h3>Sports</h3>
-          <div class="cv-item"><span class="yr">2025</span><span class="txt">Institute Cricket Squad — represented IIT Roorkee, 58th Inter-IIT Sports Meet, IIT Hyderabad</span></div>
-          <div class="cv-item"><span class="yr">2024</span><span class="txt">Institute Cricket Squad — represented IIT Roorkee, 57th Inter-IIT Sports Meet, Kanpur</span></div>
-          <div class="cv-item"><span class="yr">2025</span><span class="txt">Gold Medal, Cricket — Sangram Annual Sports Fest, IIT Roorkee</span></div>
-          <div class="cv-item"><span class="yr">2025</span><span class="txt">Inter-Bhawan Sports Tournament 2024–25 — IIT Roorkee</span></div>
-          <div class="cv-item"><span class="yr">2024</span><span class="txt">Sangram 2024 Annual Sports Fest — IIT Roorkee</span></div>
-        </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="conferences.html">Conferences</a></li>
+        <li><a href="projects.html">Projects &amp; Datasets</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="research.html">Research &amp; HyEco</a></li>
+        <li><a href="training.html">Training &amp; Teaching</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="assets/cv/Rahul_Deopa_CV.pdf" target="_blank" rel="noopener">Curriculum vitae (PDF)</a></li>
+        <li><a href="https://crawl-iitroorkee.github.io/" target="_blank" rel="noopener">CRaWL lab website</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <div class="contact-li">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <span>WRD&amp;M Department<br>IIT Roorkee, 247667 India</span>
       </div>
-      <div>
-        <div class="cv-block">
-          <h3>Music</h3>
-          <div class="cv-item"><span class="txt">Flute (bansuri) &amp; percussion — performances at Bhawan Day, RWC 2026 &amp; Uttarakhand Diwas cultural nights, IIT Roorkee</span></div>
-        </div>
-        <div class="cv-block">
-          <h3>Cultural &amp; Leadership</h3>
-          <div class="cv-item"><span class="yr">2024–25</span><span class="txt">Bhawan &amp; Cultural Council Member — Vigyan Bhawan, IIT Roorkee</span></div>
-          <div class="cv-item"><span class="yr">2022</span><span class="txt">Committee Member — Post Graduate Club, NIT Kurukshetra</span></div>
-          <div class="cv-item"><span class="yr">2018</span><span class="txt">Event Coordinator — ABACUS, Seemant Institute of Technology</span></div>
-          <div class="cv-item"><span class="yr">2015–16</span><span class="txt">Student Editor — College Annual Magazine, Seemant Institute of Technology</span></div>
-          <div class="cv-item"><span class="yr">2016</span><span class="txt">Organizer — Cricket, GARJANA Sports Meet, Seemant Institute of Technology</span></div>
-        </div>
+      <div class="contact-li">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6 9-6"/></svg>
+        <a href="mailto:rahul_d@wr.iitr.ac.in">rahul_d@wr.iitr.ac.in</a>
+      </div>
+      <div class="contact-li">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 006 6L16 13l5 2v3a2 2 0 01-2.2 2A17 17 0 014 5.2 2 2 0 016 3z"/></svg>
+        <span>+91 78954 38560</span>
       </div>
     </div>
+    <div class="foot-analytics" id="footAnalytics" hidden></div>
   </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr"></span> Rahul Deopa</span>
-    <span>Static site · hosted on GitHub Pages</span>
+  <div class="wrap foot-bottom">
+    <span>&copy; <span id="yr"></span> Rahul Deopa, IIT Roorkee. All rights reserved.</span>
+    <span>Last updated: November 2026</span>
+    <span class="visits" id="visitCount" hidden></span>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="assets/js/site-data.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/hero-particles.js"></script>
+<script src="assets/js/gallery-lightbox.js"></script>
+<script src="assets/js/gallery-auto.js"></script>
+<script src="assets/js/analytics.js"></script>
+<script src="assets/js/visit-count.js"></script>
 </body>
 </html>
