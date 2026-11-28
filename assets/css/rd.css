@@ -1,0 +1,134 @@
+/* ==========================================================
+   Rahul Deopa — personal additions on top of the CRaWL theme
+   ----------------------------------------------------------
+   style.css and patch.css are the lab site's files, unchanged,
+   so this site and crawl-iitroorkee.github.io always look the
+   same. Everything specific to this site lives here.
+   ========================================================== */
+
+/* --- header: name above the department line --- */
+.brand .sub .who{
+  display:block; font-size:15px; font-weight:700; color:var(--navy-900);
+  letter-spacing:.01em; line-height:1.25; margin-bottom:1px;
+}
+.site-footer .foot-brand .emblem{width:46px; height:auto; object-fit:contain}
+
+/* --- research themes: four cards instead of the lab's six --- */
+@media(min-width:1240px){ .tcards.four{grid-template-columns:repeat(4,1fr); gap:16px} }
+
+/* --- home: profile panel (takes the place of "Join the Team") --- */
+.panel.profile{display:flex; flex-direction:column}
+.profile-in{flex:1 1 auto; display:flex; flex-direction:column; align-items:center; text-align:center; padding:6px 4px 14px}
+.profile-in .pic{
+  width:132px; height:132px; border-radius:50%; overflow:hidden; margin:2px 0 14px;
+  box-shadow:0 0 0 4px #fff, 0 0 0 5px var(--line,rgba(8,38,74,.14)), 0 10px 24px -12px rgba(3,17,40,.55);
+}
+.profile-in .pic img{width:100%; height:100%; object-fit:cover; display:block}
+.profile-in h3{margin:0; font-size:19px; color:var(--navy-900)}
+.profile-in .role{margin:4px 0 0; font-size:13.4px; color:var(--body)}
+.profile-in .lab{margin:2px 0 12px; font-size:12.6px; color:var(--muted)}
+.profile-in .lab a{color:var(--blue-600)}
+.profile-in .mini-social{display:flex; gap:8px; justify-content:center; list-style:none; margin:0; padding:0}
+.profile-in .mini-social a{
+  display:block; width:34px; height:34px; padding:4px; background:#fff; border-radius:8px;
+  border:1px solid var(--line,rgba(8,38,74,.14)); transition:transform .18s ease, border-color .18s ease;
+}
+.profile-in .mini-social a:hover{transform:translateY(-2px); border-color:var(--blue-600)}
+.profile-in .mini-social img{width:100%; height:100%; object-fit:contain; display:block}
+
+/* --- research page: HyEco block --- */
+.hyeco{display:grid; gap:34px; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:center}
+@media(max-width:900px){ .hyeco{grid-template-columns:1fr} }
+.hyeco figure{margin:0; border-radius:14px; overflow:hidden; background:#061a33;
+  box-shadow:0 22px 48px -26px rgba(3,17,40,.65)}
+.hyeco figure img{display:block; width:100%; height:auto}
+.hyeco .kicker{display:block; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--blue-600); margin-bottom:8px}
+.hyeco h2{margin:0 0 12px}
+.hyeco p{color:var(--body)}
+.hyeco p a, .prose a{color:var(--blue-600); border-bottom:1px solid var(--blue-300,#9cc4ea)}
+.hyeco p a:hover, .prose a:hover{border-bottom-color:var(--blue-600)}
+.btn-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+.btn-solid, .btn-line{
+  display:inline-flex; align-items:center; gap:8px; padding:11px 17px; border-radius:10px;
+  font-size:14px; line-height:1; text-decoration:none; transition:transform .16s ease, background .16s ease;
+}
+.btn-solid{background:var(--blue-600); color:#fff; box-shadow:0 8px 18px -10px rgba(11,45,95,.9)}
+.btn-solid:hover{background:#134a9c; transform:translateY(-2px)}
+.btn-line{border:1px solid rgba(8,38,74,.22); color:var(--navy-900); background:#fff}
+.btn-line:hover{border-color:var(--blue-600); transform:translateY(-2px)}
+.btn-solid svg, .btn-line svg{width:16px; height:16px}
+
+/* four-step chain under the HyEco figure */
+.chain{list-style:none; margin:30px 0 0; padding:0; display:grid; gap:14px; grid-template-columns:repeat(4,1fr); counter-reset:step}
+@media(max-width:900px){ .chain{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:520px){ .chain{grid-template-columns:1fr} }
+.chain li{
+  position:relative; background:#fff; border:1px solid var(--line,rgba(8,38,74,.14));
+  border-top:3px solid var(--blue-600); border-radius:10px; padding:14px 16px 16px;
+}
+.chain li::before{
+  counter-increment:step; content:counter(step);
+  display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%;
+  background:var(--navy-900); color:#fff; font-size:12px; font-weight:700; margin-bottom:8px;
+}
+.chain h3{margin:0 0 4px; font-size:15.5px; color:var(--navy-900)}
+.chain p{margin:0; font-size:13.2px; color:var(--muted)}
+
+/* --- research videos: thumbnail first, YouTube only on click --- */
+.video-grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.vcard{position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#061a33;
+  box-shadow:0 14px 30px -18px rgba(3,17,40,.7)}
+.vcard button{all:unset; cursor:pointer; position:absolute; inset:0; display:block}
+.vcard img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease, opacity .35s ease}
+.vcard button:hover img{transform:scale(1.03); opacity:.88}
+.vcard .play{
+  position:absolute; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%;
+  background:rgba(8,38,74,.82); display:grid; place-items:center; box-shadow:0 0 0 6px rgba(255,255,255,.18);
+}
+.vcard .play svg{width:24px; height:24px; color:#fff; margin-left:3px}
+.vcard button:focus-visible{outline:3px solid var(--blue); outline-offset:-3px}
+.vcard iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+
+/* --- skill and interest chips (About) --- */
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none}
+.chips li{
+  font-size:13px; padding:6px 11px; border-radius:999px; background:#fff; color:var(--navy-900);
+  border:1px solid var(--line,rgba(8,38,74,.14));
+}
+.tint .chips li{background:#fff}
+.skill-cols{display:grid; gap:26px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.skill-cols h3{font-size:14px; margin:0 0 12px; color:var(--blue-600)}
+
+/* --- plain two/three-column lists used on About, Training, Co-curricular --- */
+.cols{display:grid; gap:26px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.cols h3{font-size:14px; margin:0 0 12px; color:var(--blue-600)}
+.cols ul{list-style:none; margin:0; padding:0; font-size:13.4px; line-height:1.8; color:var(--body)}
+.cols li + li{margin-top:6px}
+.cols li .yr{display:inline-block; min-width:62px; font-weight:700; color:var(--navy-900)}
+
+/* --- dataset / framework cards on Projects --- */
+.card .kv{margin:10px 0 0; font-size:13px; color:var(--muted)}
+.card .kv a{color:var(--blue-600); font-weight:600}
+.card .role{display:block; color:var(--blue-600); font-weight:600; margin-top:4px}
+
+/* --- gallery sections reuse the lab grid; captions only appear in the viewer --- */
+.section-head p a{color:var(--blue-600)}
+
+/* profile panel button: the lab's "Get in touch" button, same look */
+.profile .btn{
+  display:block; margin-top:auto; padding:12px 16px; background:var(--navy-800); color:#fff;
+  border-radius:8px; text-align:center; font-size:15.5px; font-weight:600;
+}
+.profile .btn:hover{background:var(--navy-700)}
+
+/* status pill at the top of a card body (projects, highlights) */
+.card .body > .status{font-size:11px; line-height:1.5; align-self:flex-start}
+.card .foot .doi{font-size:12px; font-weight:600; color:var(--blue-600)}
+.card .foot .doi:hover{text-decoration:underline}
+
+/* mobile hero: the lab theme lets the headline and the Featured Research bar
+   run past the screen edge below 1080px; keep them inside the gutter here */
+@media (max-width:1079px){
+  .hero .hero-in{grid-template-columns:minmax(0,1fr); padding-left:var(--gutter); padding-right:var(--gutter)}
+  .hero .featured-deck{min-width:0}
+}
