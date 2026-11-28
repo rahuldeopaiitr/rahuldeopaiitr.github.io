@@ -1,0 +1,612 @@
+/* ==========================================================
+   CRaWL — CORRECTION STYLESHEET  (v2)
+   File: assets/css/patch.css
+   Load it AFTER style.css and after the inline <style> block
+   in index.html, i.e. as the last line before </head>.
+
+   style.css is never edited. Everything below is an override,
+   so deleting this one file restores the original site.
+
+   1  Typography — Times New Roman, larger, bold
+   2  Hero — water only, Unica One for the headline
+   3  Featured Research — collapsed bar
+   4  Recent Updates — up / down arrows
+   5  Recent Updates — "New" badge
+   6  Research themes — description on hover
+   7  Collaborators — full width, bigger, faster
+   8  Social icons — the files in assets/images/Social Link/
+   8b Alumni — current affiliation block
+   9  Footer — page visit counter
+   10 Featured Research card — compact, fits inside the hero
+   11 Computational stack (data-tools) — uniform logo size
+   12 Inner pages — the same type lift the home page has
+   ========================================================== */
+
+/* ==========================================================
+   1. TYPOGRAPHY — Times New Roman, one step larger, all bold
+   Times sets smaller and narrower than Inter, so sizes go up
+   across the board and the tracking built for Inter is
+   released back to normal.
+
+   The single line marked BOLD below is what makes every word
+   on the site bold. Delete that one rule to go back to mixed
+   weights; nothing else depends on it.
+   ========================================================== */
+:root{
+  --font:"Times New Roman",Times,"Liberation Serif","Nimbus Roman",serif;
+}
+body,button,input,select,textarea,
+.filterbar select,.filterbar input,
+.ph::after,.mapbox,.foot-chart text,
+h1,h2,h3,h4,h5,h6{
+  font-family:var(--font);
+}
+body,body *{font-weight:700 !important}          /* BOLD — see note above */
+
+body{font-size:18.5px;line-height:1.62}
+h1,h2,h3,h4,h5,h6,
+.hero h1,.page-hero h1,
+.kinetic .kinetic-line,.kinetic .kinetic-eyebrow{letter-spacing:0}
+
+/* header and navigation */
+.brand .sub{font-size:13px}
+.nav a.top,.nav button.top{font-size:16.5px}
+.dropdown a{font-size:16px}
+
+/* hero */
+.kinetic .kinetic-eyebrow{font-size:clamp(15px,1.35vw,21px)}
+.hero .lede{font-size:18px}
+
+/* featured research card */
+.featured h2{font-size:23px}
+.featured .kicker,.featured-head .ref{font-size:14.5px}
+.featured .cta{font-size:15px}
+.featured-deck .stat b{font-size:18.5px}
+.featured-deck .stat span{font-size:13px}
+
+/* research theme cards */
+.tcard h3{font-size:18px}
+.tnum{font-size:13px}
+
+/* panels */
+.panel-head h2{font-size:21px}
+.panel-head a{font-size:14px}
+.utag{font-size:11.5px}
+.utxt{font-size:14.5px}
+.update time{font-size:12.5px}
+.news-item .t{font-size:14px}
+.news-item time{font-size:12.5px}
+.join p{font-size:14.5px}
+.join-open h3{font-size:12px}
+.join-open li{font-size:13.8px}
+.join-open li span{font-size:12.8px}
+.join .btn{font-size:15.5px}
+
+/* section heads, inner pages, footer */
+.research-head h2{font-size:32px}
+.section-head h2{font-size:24px}
+.page-hero .lede{font-size:17px}
+.impact-head{font-size:16px}
+.site-footer{font-size:14.5px}
+.foot-brand h3{font-size:16px}
+.foot-brand p{font-size:13.5px}
+.site-footer h4{font-size:15px}
+.site-footer li{font-size:14px}
+.contact-li{font-size:13.8px}
+.foot-bottom{font-size:13px}
+
+
+/* ==========================================================
+   2. HERO — water only, Unica One for the headline
+   The photograph is gone from index.html. The hero paints its
+   own depth gradient, the canvas paints the water on top of
+   it, and a soft scrim over the canvas keeps the headline
+   readable on the left.
+   ========================================================== */
+.hero{
+  --hero-min:clamp(470px,64vh,680px);
+  /* the water fades out into this at the far edge, which is the TOP of
+     the frame, so the top must match the shader's HAZE colour, #215C87 */
+  background:linear-gradient(180deg,#215C87 0%,#18456A 46%,#0F3050 100%);
+}
+.hero::before{ background:none }     /* the old photo wash is not needed */
+.hero-water{
+  position:absolute;left:0;top:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;display:block;
+}
+.hero::after{                        /* legibility scrim, over the water */
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(100deg,rgba(3,17,36,.72) 0%,rgba(4,22,44,.46) 44%,rgba(6,30,58,.08) 100%);
+}
+.hero .hero-in{position:relative;z-index:2;min-height:var(--hero-min);align-content:center}
+
+/* ---- Unica One, headline only -------------------------------------
+   The rotating headline and its eyebrow are Unica One, bold and a size
+   up. Featured Research — the bar and the card behind it — is left in
+   Times New Roman with the rest of the site, because a display face
+   set at 13px in a stat label is unreadable.
+
+   Unica One ships in one weight, so the bold here is the browser's own
+   synthetic bold. That is fine at headline size and only at headline
+   size; do not extend this rule down into the card.
+   ------------------------------------------------------------------ */
+.hero h1,.hero h1 *{
+  font-family:"Unica One",var(--font) !important;
+  font-weight:700 !important;
+}
+.hero h1 .kinetic-eyebrow,.kinetic .kinetic-eyebrow{
+  font-size:clamp(16px,1.6vw,24px);letter-spacing:.26em;
+}
+.hero h1 .kinetic-line,.kinetic .kinetic-line{
+  font-size:clamp(40px,6.4vw,92px);line-height:1.08;letter-spacing:.012em;
+}
+@media(max-width:700px){
+  .kinetic .kinetic-line{font-size:clamp(34px,9.2vw,52px)}
+}
+
+/* Featured Research stays Times New Roman and stays bold, like the
+   rest of the page. This rule only has to exist because the headline
+   rule above sits inside the same hero. */
+.hero .featured-deck,.hero .featured-deck *,
+.hero .fpeek,.hero .fpeek *{
+  font-family:var(--font) !important;
+  font-weight:700 !important;
+}
+.hero .featured h2{line-height:1.24}
+.fpeek-kicker,.featured .kicker{letter-spacing:.02em}
+
+
+/* ==========================================================
+   3. FEATURED RESEARCH — the collapsed bar
+   Shut: one slim bar with the label, the journal, the year and
+   the study title, all cycling with the carousel.
+   Open: the bar becomes the head of the card.
+   ========================================================== */
+.featured-deck{position:relative}
+
+.fpeek{
+  display:flex;align-items:center;gap:14px;width:100%;
+  padding:14px 16px 14px 18px;margin:0;cursor:pointer;text-align:left;
+  background:rgba(6,26,52,.86);border:1px solid rgba(120,170,215,.24);
+  border-radius:14px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  color:#fff;font-family:var(--font);
+  transition:background .2s ease,border-color .2s ease;
+}
+.fpeek:hover{background:rgba(11,40,74,.94);border-color:rgba(140,190,230,.44)}
+.fpeek-kicker{flex:none;font-size:14.5px;color:var(--blue);white-space:nowrap}
+.fpeek-meta{min-width:0;display:flex;flex-direction:column;gap:1px}
+.fpeek-ref{font-size:14px;color:#A9C8E2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fpeek-title{font-size:15px;color:#E7F1F9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fpeek-ic{
+  margin-left:auto;flex:none;width:31px;height:31px;display:grid;place-items:center;
+  border-radius:50%;border:1px solid rgba(140,185,225,.35);color:#CFE4F5;
+  transition:transform .3s cubic-bezier(.22,.68,.28,1),background .2s ease,color .2s ease;
+}
+.fpeek-ic svg{width:16px;height:16px}
+.fpeek:hover .fpeek-ic{background:rgba(46,155,232,.24);color:#fff}
+
+/* shut */
+.featured-deck.is-collapsed .fslide,
+.featured-deck.is-collapsed .fslide.is-active{display:none}
+.featured-deck.is-collapsed .fbar{display:none}
+
+/* open — bar and card read as one object */
+.featured-deck:not(.is-collapsed) .fpeek{border-radius:14px 14px 0 0;border-bottom-color:transparent}
+.featured-deck:not(.is-collapsed) .fpeek-title{display:none}
+.featured-deck:not(.is-collapsed) .fpeek-ic{transform:rotate(180deg)}
+.featured-deck:not(.is-collapsed) .featured{border-radius:0 0 14px 14px;border-top:0}
+.featured-deck:not(.is-collapsed) .featured-head{display:none}
+.featured-deck:not(.is-collapsed) .featured-title-row{margin-top:0}
+
+@media(min-width:1080px){
+  .hero-in:has(.featured-deck.is-collapsed){padding-bottom:60px}
+}
+@media(max-width:619px){
+  .fpeek{gap:10px;padding:12px 12px 12px 14px}
+  .fpeek-kicker{font-size:13px}
+  .fpeek-ref,.fpeek-title{font-size:13px}
+}
+
+
+/* ==========================================================
+   4. RECENT UPDATES — up / down arrows
+   Added by assets/js/updates-nav.js. The list rolls on its own
+   until an arrow is used, then it belongs to the reader.
+   ========================================================== */
+.panel-head .tnav{display:flex;gap:7px;margin-left:auto;flex:none}
+.tnav-btn{
+  width:30px;height:30px;display:grid;place-items:center;padding:0;
+  background:#fff;border:1px solid var(--line);border-radius:8px;
+  color:var(--blue-600);cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,opacity .18s ease;
+}
+.tnav-btn:hover:not(:disabled){background:var(--panel);border-color:#C8DDF0}
+.tnav-btn:disabled{opacity:.32;cursor:default}
+.tnav-btn svg{width:14px;height:14px}
+
+.ticker.is-manual{scroll-behavior:smooth;overscroll-behavior:contain;scrollbar-width:thin}
+.ticker.is-manual .ticker-track{display:block;min-height:0}
+.ticker.is-manual::-webkit-scrollbar{width:6px}
+.ticker.is-manual::-webkit-scrollbar-thumb{background:#CFDDE9;border-radius:4px}
+
+
+/* ==========================================================
+   5. RECENT UPDATES — "New" badge
+   Added by assets/js/updates-new.js to anything dated within
+   the last two months.
+   ========================================================== */
+.unew{
+  display:inline-flex;align-items:center;gap:4px;margin-left:7px;
+  padding:3px 8px;border-radius:4px;vertical-align:middle;
+  font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:#fff;background:linear-gradient(90deg,#E0532B,#F08A38);
+  box-shadow:0 3px 10px -4px rgba(224,83,43,.9);
+  animation:unew-pulse 2.6s ease-in-out infinite;
+}
+.unew svg{width:12px;height:12px;flex:none}
+@keyframes unew-pulse{0%,100%{opacity:1}50%{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.unew{animation:none}}
+
+
+/* ==========================================================
+   6. RESEARCH THEMES — text on hover only
+   Photo, number and title always visible. The description
+   drops out of the card on hover or keyboard focus, so the
+   grid never reflows and the row height never jumps.
+   ========================================================== */
+.tcards .tcard{position:relative;overflow:visible}
+.tcards .tcard h3{padding-bottom:20px}
+.tcards .tcard p{
+  position:absolute;left:-1px;right:-1px;top:100%;z-index:6;
+  margin:0;padding:15px 18px 18px;
+  font-size:14.4px;line-height:1.55;color:var(--body);
+  background:#fff;border:1px solid #C8DDF0;border-top:0;
+  border-radius:0 0 var(--r) var(--r);
+  box-shadow:0 24px 38px -20px rgba(9,30,66,.55);
+  opacity:0;visibility:hidden;transform:translateY(-8px);
+  transition:opacity .24s ease,transform .24s cubic-bezier(.22,.68,.28,1),
+             visibility 0s linear .24s;
+}
+.tcards .tcard:hover,.tcards .tcard:focus-within{z-index:9}
+.tcards .tcard:hover p,.tcards .tcard:focus-within p{
+  opacity:1;visibility:visible;transform:none;transition-delay:0s;
+}
+@media(hover:none),(pointer:coarse){
+  .tcards .tcard p{
+    position:static;opacity:1;visibility:visible;transform:none;
+    border:0;box-shadow:none;padding:0 0 22px;margin-top:9px;
+  }
+  .tcards .tcard h3{padding-bottom:0}
+}
+
+
+/* ==========================================================
+   7. COLLABORATORS — edge to edge
+   The lane now spans the full window instead of stopping at
+   the 1400px column. Speed is set in assets/js/collaborators.js.
+   ========================================================== */
+.impact.collabs{padding:56px 0 58px}
+.impact.collabs>.wrap{max-width:none;padding-inline:0}
+.collabs .impact-head{padding-inline:var(--gutter);margin-bottom:24px}
+.collabs .logo-marquee{
+  border-radius:0;border-left:0;border-right:0;padding:34px 0;
+}
+.collabs .logo-marquee::before,.collabs .logo-marquee::after{width:110px}
+.collabs .logo-lane{gap:84px}
+.collabs .logo-lane img{height:84px;max-width:260px}
+.collabs .logo-lane a:hover img{transform:scale(1.09)}
+@media(max-width:900px){.collabs .logo-lane{gap:56px}.collabs .logo-lane img{height:64px}}
+@media(max-width:619px){.collabs .logo-lane{gap:40px}.collabs .logo-lane img{height:52px}}
+
+
+/* ==========================================================
+   8. SOCIAL ICONS — the files in assets/images/Social Link/
+   Three of those files are transparent, three carry their own
+   background, and one is a wordmark on white. A white tile
+   under all of them is what makes a mixed set read as a set:
+   every logo then sits on the same ground, whatever it was
+   exported with.
+   ========================================================== */
+.socials a img{
+  width:100%;height:100%;display:block;object-fit:contain;
+}
+
+/* footer, on the dark ground */
+.site-footer .socials{gap:10px;flex-wrap:wrap;margin-top:16px}
+.site-footer .socials a{
+  width:40px;height:40px;padding:5px;border-radius:10px;
+  background:#fff;border:1px solid rgba(255,255,255,.22);
+  overflow:hidden;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.site-footer .socials a:hover{
+  transform:translateY(-2px);
+  border-color:#fff;box-shadow:0 8px 18px -8px rgba(0,0,0,.75);
+}
+
+/* on a light page — contact.html research profiles */
+.socials.on-light{display:flex;gap:10px;flex-wrap:wrap}
+.socials.on-light a{
+  width:42px;height:42px;padding:5px;border-radius:10px;
+  background:#fff;border:1px solid var(--line);overflow:hidden;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.socials.on-light a:hover{
+  transform:translateY(-2px);border-color:var(--blue-600);
+  box-shadow:0 10px 20px -12px rgba(9,30,66,.6);
+}
+
+/* person cards — smaller, quieter */
+.socials.sm{display:flex;gap:7px;margin-top:10px}
+.socials.sm a{
+  width:28px;height:28px;padding:3px;border-radius:7px;
+  background:#fff;border:1px solid var(--line);overflow:hidden;
+  transition:transform .16s ease,border-color .16s ease;
+}
+.socials.sm a:hover{transform:translateY(-1px);border-color:var(--blue-600)}
+
+
+/* ==========================================================
+   8b. ALUMNI — where they are now
+   The logo is optional: if the file is missing the <img> removes
+   itself and the line closes up, so the layout never breaks on a
+   404.
+   ========================================================== */
+.affil{
+  display:flex;align-items:flex-start;gap:12px;margin-top:10px;
+  padding:11px 13px;border-radius:10px;
+  background:var(--panel);border:1px solid var(--line);
+  border-left:3px solid var(--blue-600);
+}
+.affil-logo{
+  flex:none;width:44px;height:44px;object-fit:contain;
+  background:#fff;border-radius:7px;padding:3px;border:1px solid var(--line-soft);
+}
+.affil p{margin:0;font-size:14px;line-height:1.5;color:var(--body)}
+.affil-label{
+  display:block;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--blue-600);margin-bottom:3px;
+}
+.affil a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--blue-300)}
+.affil a:hover{color:var(--blue-600);border-bottom-color:var(--blue-600)}
+
+
+/* ==========================================================
+   9. FOOTER — page visit counter
+   Hidden until assets/js/visit-count.js has a real number.
+   ========================================================== */
+.foot-bottom .visits{
+  display:inline-flex;align-items:center;gap:7px;margin-left:auto;
+  font-size:13px;color:#8FA9C0;
+}
+.foot-bottom .visits svg{width:16px;height:16px;color:#7FA0BC;flex:none}
+.foot-bottom .visits b{color:#D6E4F0;font-variant-numeric:tabular-nums}
+@media(max-width:619px){.foot-bottom .visits{margin-left:0}}
+
+
+/* ==========================================================
+   10. FEATURED RESEARCH CARD — compact, fits inside the hero
+   Title drops to one small line. The top "Explore the Study"
+   button is gone from the title row: display:contents on the
+   row lets its children (h2 and the .cta link) place
+   independently on the grid below, so the SAME link (correct
+   href per study, nothing duplicated) is repositioned rather
+   than copied.
+
+   The image gets a fixed height so the card can never push
+   past the hero's own --hero-min. Only the first two stats
+   survive (.stat:nth-child(n+3) is dropped); they and the CTA
+   share the image's grid cell instead of following it in the
+   document, so both sit in a translucent scrim over the foot
+   of the image rather than taking up space below it.
+   ========================================================== */
+
+.featured-title-row{display:contents}
+
+.featured-body{
+  display:grid;
+  grid-template-columns:1fr;
+  grid-template-rows:auto minmax(0,1fr);
+  row-gap:10px;
+}
+
+.featured-title-row h2{
+  grid-row:1;grid-column:1;
+  font-size:15.5px !important;
+  line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:100%;
+}
+
+.featured-figure{
+  grid-row:2;grid-column:1;
+  position:relative;
+  height:clamp(200px,29vw,320px);
+  margin:0 !important;padding:0 !important;
+  overflow:hidden;border-radius:10px;
+}
+/* force the chart PNG to bleed edge-to-edge in its box — !important
+   because .is-cover/.ph in style.css were sizing it smaller than the
+   box, which is what left the empty navy strip around the white
+   chart panel */
+.featured-figure img{
+  position:absolute !important;inset:0 !important;
+  width:100% !important;height:100% !important;
+  max-width:none !important;max-height:none !important;
+  margin:0 !important;padding:0 !important;
+  object-fit:cover !important;object-position:center;
+  display:block;
+}
+
+/* Stats: 2 sit visible over the foot of the image at rest. The other
+   2 are in the DOM (all 4 stay — nothing removed) but clipped by
+   max-height and faded out, so hovering the image OR the stat strip
+   grows the panel and rises it up the image to reveal all four. */
+.stat-grid{
+  grid-row:2;grid-column:1;
+  align-self:end;justify-self:stretch;z-index:3;
+  display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;
+  margin:0;padding:14px 92px 12px 14px;
+  max-height:66px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(5,18,36,0) 0%,rgba(5,18,36,.52) 50%,rgba(4,15,30,.9) 100%);
+  border-radius:0 0 10px 10px;
+  cursor:pointer;
+  transition:max-height .34s cubic-bezier(.22,.68,.28,1),
+             padding-top .34s ease,background .34s ease;
+}
+.stat-grid .stat svg{width:16px;height:16px}
+.stat-grid .stat b{font-size:14.5px}
+.stat-grid .stat span{font-size:11px;line-height:1.3}
+
+/* stats 3 & 4: present, clipped out of view, faded until hover */
+.stat-grid .stat:nth-child(n+3){
+  opacity:0;transform:translateY(8px);
+  transition:opacity .22s ease,transform .22s ease;
+}
+
+.featured-figure:hover ~ .stat-grid,
+.featured-figure:focus-within ~ .stat-grid,
+.stat-grid:hover,
+.stat-grid:focus-within{
+  max-height:260px;
+  padding-top:18px;
+  background:linear-gradient(180deg,rgba(4,14,28,.28) 0%,rgba(4,14,28,.76) 32%,rgba(3,12,25,.95) 100%);
+}
+.featured-figure:hover ~ .stat-grid .stat:nth-child(n+3),
+.featured-figure:focus-within ~ .stat-grid .stat:nth-child(n+3),
+.stat-grid:hover .stat:nth-child(n+3),
+.stat-grid:focus-within .stat:nth-child(n+3){
+  opacity:1;transform:none;
+}
+
+/* touch devices get no hover — show all four, always, no trick to miss */
+@media(hover:none),(pointer:coarse){
+  .stat-grid{max-height:none;overflow:visible}
+  .stat-grid .stat:nth-child(n+3){opacity:1;transform:none}
+}
+
+/* the CTA, pulled out of the title row into the same scrim */
+.featured-title-row .cta{
+  grid-row:2;grid-column:1;
+  align-self:end;justify-self:end;z-index:4;
+  margin:0 14px 14px 0;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 13px;border-radius:8px;
+  font-size:12.5px;white-space:nowrap;
+  background:rgba(10,32,58,.62);border:1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:background .18s ease,border-color .18s ease;
+}
+.featured-title-row .cta:hover{background:rgba(20,55,95,.82);border-color:rgba(255,255,255,.5)}
+.featured-title-row .cta svg{width:13px;height:13px}
+
+@media(max-width:619px){
+  .stat-grid{grid-template-columns:1fr;padding:12px 14px 8px;max-height:52px}
+  .featured-figure:hover ~ .stat-grid,.featured-figure:focus-within ~ .stat-grid,
+  .stat-grid:hover,.stat-grid:focus-within{max-height:290px}
+  .featured-title-row .cta{margin:0 12px 12px 0}
+}
+
+
+/* ==========================================================
+   11. COMPUTATIONAL STACK (data-tools.html) — uniform logo size
+   The card/section itself is left alone — its size does not
+   change. Every logo cell is now a FIXED-SIZE box (not just
+   capped with max-width/max-height), so a wide landscape logo
+   and a tall narrow one both render at the same visual size —
+   object-fit:contain scales each image to fit inside its box
+   without cropping or stretching it, and centers it there.
+   ========================================================== */
+.stack-cards .logo-grid{
+  display:flex !important;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:8px !important;
+  margin:0;padding:0;list-style:none;
+}
+.stack-cards .logo-cell{
+  flex:0 0 auto;
+  width:90px;height:56px;               /* fixed box — same for every cell */
+  display:flex;align-items:center;justify-content:center;
+  padding:6px 9px;
+  box-sizing:border-box;
+  border-radius:8px;
+}
+.stack-cards .logo-cell img{
+  width:100% !important;height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain;                   /* scales to fit box, no crop/stretch */
+  display:block;
+}
+@media(max-width:700px){
+  .stack-cards .logo-grid{gap:6px !important}
+  .stack-cards .logo-cell{width:70px;height:44px;padding:5px 7px}
+}
+
+
+/* ==========================================================
+   12. INNER PAGES — the same lift the home page already had
+   style.css sets most of its type in fixed px, so a larger
+   body size alone does not reach it. Every one of those sizes
+   is raised by about 15% here.
+   ========================================================== */
+.pillar p{font-size:14.5px}
+.link-arrow{font-size:16.1px}
+.pub .t{font-size:14.3px}
+.pub .src{font-size:13.2px}
+.pub .doi{font-size:13.2px}
+.tool .t{font-size:14.7px}
+.tool .d{font-size:13.1px}
+.tool .go{font-size:14.3px}
+.page-hero .crumb{font-size:14.4px}
+.section-head p{font-size:16.1px}
+.filterbar label{font-size:14.4px}
+.filterbar select,.filterbar input{font-size:15.5px}
+.filterbar .count{font-size:14.4px}
+.empty-note{font-size:15.5px}
+.pub-full .yr{font-size:16.1px}
+.pub-full .t{font-size:16.7px}
+.pub-full .a{font-size:14.7px}
+.pub-full .j{font-size:14.7px}
+.pub-full .doi{font-size:13.8px}
+.chip{font-size:12.6px}
+.timeline .when{font-size:13.2px}
+.timeline h3{font-size:17.8px}
+.timeline p{font-size:14.9px}
+.card h3{font-size:16.7px}
+.card p{font-size:14.5px}
+.card .foot{font-size:13.2px}
+.gallery-grid figcaption.cap{font-size:13.2px}
+.person h3{font-size:16.7px}
+.person .role{font-size:12.6px}
+.person .ri{font-size:14.3px}
+.mapbox{font-size:14.4px}
+.join .areas{font-size:13.1px}
+.metric-l{font-size:14.9px}
+.metric-note{font-size:12.6px}
+.an-stat b+span{font-size:13.1px}
+.an-foot{font-size:12.6px}
+.gallery-grid.photo-grid[data-loading]::after{font-size:14.9px}
+.btn-see-more{font-size:15.5px}
+.gallery-empty{font-size:15.5px}
+.lightbox-caption{font-size:16.1px}
+.stack-card h3{font-size:19px}
+
+/* Some inner pages set their sizes inline, which beats any
+   stylesheet — these substring matches are the only way to reach
+   them without editing seventeen files by hand. */
+[style*="font-size:11px"]{font-size:13px !important}
+[style*="font-size:11.5px"]{font-size:13.5px !important}
+[style*="font-size:12px"]{font-size:14px !important}
+[style*="font-size:12.5px"]{font-size:14.5px !important}
+[style*="font-size:13px"]{font-size:15px !important}
+[style*="font-size:13.5px"]{font-size:15.5px !important}
+[style*="font-size:14px"]{font-size:16px !important}
+[style*="font-size:15px"]{font-size:17px !important}
+[style*="font-size:16px"]{font-size:18px !important}
+[style*="font-size:18px"]{font-size:20px !important}
+[style*="font-size:20px"]{font-size:22px !important}
+[style*="font-size:24px"]{font-size:26px !important}
+[style*="font-size:30px"]{font-size:33px !important}
