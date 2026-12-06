@@ -26,9 +26,11 @@
     // --- Europe ---
     { name: "Vienna, Austria",        lat: 48.21,  lng: 16.37,   c: 3, t: 0 },
     { name: "Trieste, Italy",         lat: 45.65,  lng: 13.78,   c: 1, t: 0 },
+    { name: "Bolzano, Italy",         lat: 46.50,  lng: 11.35,   c: 1, t: 0 },
 
     // --- Americas ---
     { name: "New Orleans, USA",       lat: 29.95,  lng: -90.07,  c: 1, t: 0 },
+    { name: "San Francisco, USA",     lat: 37.77,  lng: -122.42, c: 1, t: 0 },
     { name: "Florianópolis, Brazil",  lat: -27.60, lng: -48.55,  c: 1, t: 0 },
 
     // --- Africa ---
@@ -40,8 +42,10 @@
     // --- India ---
     { name: "Roorkee",                lat: 29.87,  lng: 77.89,   c: 2, t: 2 },
     { name: "New Delhi",              lat: 28.61,  lng: 77.21,   c: 1, t: 0 },
+    { name: "Indore",                 lat: 22.72,  lng: 75.86,   c: 1, t: 0 },
     { name: "Chennai",                lat: 13.08,  lng: 80.27,   c: 0, t: 1 }
     // ACS Fall 2025 (virtual) has no fixed venue, so it is not plotted.
+    // AGU26 (online poster) is plotted at the meeting venue, San Francisco.
   ];
 
   var NAVY = "#08264A", BLUE = "#2f7fd4";
