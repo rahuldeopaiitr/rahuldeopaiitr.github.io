@@ -1,0 +1,83 @@
+/* ============================================================
+   CRaWL — Moving photo strip (Gallery landing page)
+   Pairs with assets/js/gallery-marquee.js
+   ============================================================ */
+
+/* The grid becomes a one-row strip once the script takes over */
+.gallery-grid.photo-grid.is-marquee{
+  display:block;
+  position:relative;
+  container-type:inline-size;
+}
+
+.is-marquee .gm-viewport{
+  overflow:hidden;
+  padding:6px 0 16px;            /* room for the hover lift + shadow */
+  margin:-6px 0 -16px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
+}
+
+.is-marquee .gm-track{
+  display:flex;
+  gap:16px;
+  width:max-content;
+  will-change:transform;
+}
+
+/* Same card size as the old 4-up grid: 4 / 3 / 2 photos across */
+.gallery-grid.photo-grid.is-marquee .gm-track > figure{
+  flex:0 0 auto;
+  width:calc((100cqw - 3 * 16px) / 4);
+  margin:0;padding:0;border:1px solid var(--line);
+  border-radius:var(--r);overflow:hidden;cursor:pointer;
+  aspect-ratio:4/3;background:var(--line-soft);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.gallery-grid.photo-grid.is-marquee .gm-track > figure img{width:100%;height:100%;display:block;object-fit:cover}
+.gallery-grid.photo-grid.is-marquee .gm-track > figure:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 26px rgba(8,38,72,.18);
+}
+@container (max-width:1000px){
+  .gallery-grid.photo-grid.is-marquee .gm-track > figure{width:calc((100cqw - 2 * 16px) / 3)}
+}
+@container (max-width:680px){
+  .is-marquee .gm-track{gap:12px}
+  .gallery-grid.photo-grid.is-marquee .gm-track > figure{width:calc((100cqw - 12px) / 2)}
+}
+
+/* Too few photos to scroll: no fade on the edges */
+.is-marquee.is-static .gm-viewport{-webkit-mask-image:none;mask-image:none}
+
+/* Reduced-motion visitors: still strip, swipe/scroll sideways */
+.is-marquee.is-scrollable .gm-viewport{
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-mask-image:none;mask-image:none;
+}
+.is-marquee.is-scrollable .gm-track > figure{scroll-snap-align:start}
+
+/* Arrow buttons (navy circles, same family as the See more pill) */
+.gm-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--navy-800);color:#fff;
+  box-shadow:0 6px 16px rgba(8,38,72,.25);
+  opacity:.85;transition:opacity .2s ease, background .2s ease;
+}
+.gm-arrow:hover{opacity:1;background:var(--navy-700)}
+.gm-arrow:focus-visible{outline:2px solid var(--blue-600);outline-offset:2px;opacity:1}
+.gm-arrow svg{width:20px;height:20px}
+.gm-prev{left:-10px}
+.gm-prev svg{transform:rotate(180deg)}
+.gm-next{right:-10px}
+@media (max-width:720px){
+  .gm-arrow{width:36px;height:36px}
+  .gm-prev{left:-4px}
+  .gm-next{right:-4px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .gallery-grid.photo-grid.is-marquee .gm-track > figure{transition:none}
+}
