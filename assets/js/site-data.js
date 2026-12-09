@@ -105,6 +105,7 @@ window.CRAWL.captions = {
   "conf-18": "ICFWR 2024 — IIT Roorkee",
   "conf-19": "EGU General Assembly 2026 — Vienna, Austria",
   "conf-20": "EGU General Assembly 2026 — Vienna, Austria",
+  "conf-21": "SISC2026 group photo — 14th Annual Conference of the Italian Society for Climate Sciences, Bolzano, Italy",
   "cc-1":  "With IIT Roorkee's Institute Cricket Team",
   "cc-2":  "With IIT Roorkee's Institute Cricket Team",
   "cc-3":  "Champions — Sangram 2025 Cricket, IIT Roorkee",
