@@ -132,3 +132,31 @@
   .hero .hero-in{grid-template-columns:minmax(0,1fr); padding-left:var(--gutter); padding-right:var(--gutter)}
   .hero .featured-deck{min-width:0}
 }
+
+/* --- home: shortcut to the joint resilience explorer --- */
+.toolstrip{padding:0 0 48px}
+.toolcard{
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:28px; align-items:center;
+  padding:22px 26px; border:1px solid var(--line); border-radius:var(--r); background:#fff;
+  color:var(--body); transition:border-color .18s ease, box-shadow .18s ease;
+}
+.toolcard:hover{border-color:var(--blue-600); box-shadow:0 16px 34px -24px rgba(3,17,40,.55)}
+.toolcard:focus-visible{outline:3px solid var(--blue); outline-offset:3px}
+.toolgrid{display:grid; grid-template-columns:repeat(10,10px); gap:2px}
+.toolgrid i{width:10px; height:10px; border-radius:2px; background:#1d9e75}
+.toolgrid i.f{background:#f47230}
+.toolgrid i.c{background:#a0246a}
+.tooltext .kicker{display:block; font-size:13px; font-weight:600; color:var(--blue-600)}
+.tooltext strong{display:block; margin:3px 0 6px; font-size:21px; line-height:1.25; letter-spacing:-.02em; color:var(--navy-900)}
+.tooldesc{display:block; max-width:68ch; font-size:14.5px; line-height:1.55}
+.toolgo{
+  display:inline-flex; align-items:center; gap:8px; padding:12px 17px; border-radius:8px;
+  background:var(--navy-800); color:#fff; font-size:14.5px; font-weight:600; white-space:nowrap;
+}
+.toolcard:hover .toolgo{background:var(--navy-700)}
+.toolgo svg{width:16px; height:16px}
+@media(max-width:860px){
+  .toolcard{grid-template-columns:auto minmax(0,1fr); gap:18px 20px; padding:20px}
+  .toolgo{grid-column:1 / -1; justify-content:center}
+}
+@media(max-width:520px){ .toolcard{grid-template-columns:1fr} }

@@ -1,0 +1,41 @@
+/* ==========================================================
+   Joint resilience explorer (training.html#joint-resilience)
+   Pairs with assets/js/joint-resilience.js
+   All rules are scoped to .jr so they cannot touch other pages.
+   ========================================================== */
+#joint-resilience{scroll-margin-top:78px}   /* clears the sticky header */
+.jr{
+  --jr-safe:#1d9e75; --jr-false:#f47230; --jr-comp:#a0246a; --jr-hyd:#257de0;
+  --jr-ink:var(--navy-900); --jr-ink2:var(--body); --jr-line:var(--line); --jr-card:var(--panel); --jr-bg:transparent;
+  color:var(--jr-ink); background:var(--jr-bg);
+  max-width:940px; padding:0; line-height:1.55; box-sizing:border-box;
+}
+.jr *,.jr *::before,.jr *::after{box-sizing:border-box}
+.jr .jr-presets{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:1.1rem}
+.jr button{font:inherit; font-size:.86rem; padding:6px 12px; border:1px solid var(--jr-line);
+  border-radius:999px; background:#fff; color:var(--jr-ink); cursor:pointer; transition:.15s}
+.jr button:hover{border-color:var(--jr-ink2)}
+.jr button[aria-pressed="true"]{background:var(--jr-ink); color:#fff; border-color:var(--jr-ink)}
+.jr button:focus-visible{outline:2px solid var(--jr-hyd); outline-offset:2px}
+.jr .jr-row{display:flex; align-items:center; gap:12px; margin-bottom:10px}
+.jr .jr-row label{font-size:.9rem; color:var(--jr-ink2); flex:0 0 13.5rem}
+.jr .jr-row input[type=range]{flex:1; min-width:90px; accent-color:var(--jr-hyd); height:22px}
+.jr .jr-row output{font-size:.9rem; font-variant-numeric:tabular-nums; font-weight:600; flex:0 0 3rem; text-align:right}
+.jr .jr-main{display:flex; flex-wrap:wrap; gap:28px; align-items:flex-start; margin:1.4rem 0}
+.jr .jr-grid{display:grid; grid-template-columns:repeat(10,1fr); gap:3px; flex:0 0 260px; width:260px}
+.jr .jr-grid div{aspect-ratio:1; border-radius:3px; background:var(--jr-safe)}
+.jr .jr-key{flex:1 1 300px; min-width:260px}
+.jr .jr-key div{display:flex; align-items:baseline; gap:9px; font-size:.9rem; padding:3px 0}
+.jr .jr-key i{width:13px; height:13px; border-radius:3px; flex:none; align-self:center}
+.jr .jr-key b{margin-left:auto; font-variant-numeric:tabular-nums; font-weight:600}
+.jr .jr-note{font-size:.84rem; color:var(--jr-ink2); margin:.8rem 0 0}
+.jr .jr-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:10px}
+.jr .jr-cards div{background:var(--jr-card); border-radius:8px; padding:11px 13px}
+.jr .jr-cards p{margin:0; font-size:.78rem; color:var(--jr-ink2)}
+.jr .jr-cards strong{font-size:1.45rem; font-weight:600; font-variant-numeric:tabular-nums}
+.jr .jr-read{margin:1.1rem 0 0; font-size:.92rem; border-left:3px solid var(--jr-line); padding:2px 0 2px 14px}
+.jr .jr-foot{margin:1.5rem 0 0; padding-top:.9rem; border-top:1px solid var(--jr-line);
+  font-size:.8rem; color:var(--jr-ink2)}
+.jr .jr-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+@media (max-width:560px){ .jr .jr-row label{flex:0 0 100%} .jr .jr-row{flex-wrap:wrap; gap:6px}
+  .jr .jr-grid{flex:0 0 100%; width:100%; max-width:260px} }
