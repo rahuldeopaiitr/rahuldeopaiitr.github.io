@@ -15,7 +15,7 @@ this site is in `assets/css/rd.css`.
 | Publications | `publications.html` |
 | Projects & Datasets | `projects.html` |
 | Conferences & Talks (map + list) | `conferences.html` |
-| Training & Teaching | `training.html` |
+| Training, Teaching & Tools | `training.html` |
 | Co-curricular | `activities.html` |
 | Gallery (+ 3 album pages) | `gallery*.html` |
 | Contact | `contact.html` |
@@ -44,3 +44,5 @@ this site is in `assets/css/rd.css`.
 
 The 404s for image numbers in the browser console are expected: the gallery
 and logo scripts look for the next number to know where a series ends.
+
+**Joint resilience explorer** (`training.html#joint-resilience`, linked from the home page): styles in `assets/css/joint-resilience.css`, logic in `assets/js/joint-resilience.js`. To change a preset, edit `data-h`, `data-m` and `data-o` on its button in `training.html`; the source and "preliminary" line is the `jr-foot` paragraph just below it.

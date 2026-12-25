@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Training &amp; Teaching — Rahul Deopa</title>
-<meta name="description" content="Training programmes delivered, teaching assistance, workshops attended and certifications of Rahul Deopa.">
+<title>Training, Teaching &amp; Tools — Rahul Deopa</title>
+<meta name="description" content="Training programmes delivered, teaching assistance, an interactive flood-resilience tool, workshops attended and certifications of Rahul Deopa.">
 <link rel="icon" href="assets/images/favicon.png">
 <link rel="stylesheet" href="assets/css/style.css">
 
 <link rel="stylesheet" href="assets/css/patch.css">
 <link rel="stylesheet" href="assets/css/rd.css">
+<link rel="stylesheet" href="assets/css/joint-resilience.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +45,7 @@
       <li class="has-menu">
         <button class="top" aria-expanded="false" aria-current="page">Activities <svg class="caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg></button>
         <ul class="dropdown">
-          <li><a href="training.html" aria-current="page">Training &amp; Teaching</a></li>
+          <li><a href="training.html" aria-current="page">Training, Teaching &amp; Tools</a></li>
           <li><a href="activities.html">Co-curricular</a></li>
         </ul>
       </li>
@@ -57,8 +58,8 @@
 <main id="main">
 <section class="page-hero">
   <div class="wrap">
-    <p class="crumb"><a href="index.html">Home</a> / Activities / Training &amp; Teaching</p>
-    <h1>Training &amp; Teaching</h1>
+    <p class="crumb"><a href="index.html">Home</a> / Activities / Training, Teaching &amp; Tools</p>
+    <h1>Training, Teaching &amp; Tools</h1>
   </div>
 </section>
 
@@ -107,7 +108,66 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="joint-resilience">
+  <div class="wrap">
+    <div class="section-head"><h2>Interactive tool: hydraulic, microbial and joint flood resilience</h2>
+      <p>One hundred resident-hours of a flood &mdash; say ten residents over ten hours. Each square is one resident for one hour, and is asked two questions: is the water shallow and slow enough to be hydraulically safe, and is it clean enough to be microbially safe? Move the sliders and watch how the two separate scores hide what matters.</p></div>
+    <div class="jr" id="jr">
+      <div class="jr-presets" id="jr-presets">
+        <button type="button" data-h="30" data-m="20">R<sub>H</sub> 0.30 / R<sub>M</sub> 0.20</button>
+        <button type="button" data-h="90" data-m="80">R<sub>H</sub> 0.90 / R<sub>M</sub> 0.80</button>
+        <button type="button" data-h="99" data-m="91" data-o="100">Ward A</button>
+        <button type="button" data-h="46" data-m="38" data-o="100">Ward B</button>
+      </div>
+
+      <div class="jr-row">
+        <label for="jr-h">Hydraulic resilience R<sub>H</sub></label>
+        <input type="range" id="jr-h" min="0" max="100" step="1" value="90"><output id="jr-ho">0.90</output>
+      </div>
+      <div class="jr-row">
+        <label for="jr-m">Microbial resilience R<sub>M</sub></label>
+        <input type="range" id="jr-m" min="0" max="100" step="1" value="80"><output id="jr-mo">0.80</output>
+      </div>
+      <div class="jr-row">
+        <label for="jr-o">Overlap of the two hazards</label>
+        <input type="range" id="jr-o" min="0" max="100" step="1" value="100"><output id="jr-oo">100%</output>
+      </div>
+
+      <div class="jr-main">
+        <div class="jr-grid" id="jr-grid" role="img" aria-label="Grid of ten by ten resident-hours"></div>
+        <div class="jr-key">
+          <div><i style="background:var(--jr-safe)"></i>Safe on both counts<b id="jr-c0">8</b></div>
+          <div><i style="background:var(--jr-false)"></i>False-safe: wadeable but contaminated<b id="jr-c1">1</b></div>
+          <div><i style="background:var(--jr-comp)"></i>Compound: deep and contaminated<b id="jr-c2">1</b></div>
+          <div><i style="background:var(--jr-hyd)"></i>Hydraulic only: deep but clean<b id="jr-c3">0</b></div>
+          <p class="jr-note" id="jr-bounds"></p>
+        </div>
+      </div>
+
+      <div class="jr-cards">
+        <div><p>Joint resilience R<sub>J</sub></p><strong id="jr-rj">0.80</strong></div>
+        <div><p>DI = R<sub>H</sub> − R<sub>J</sub></p><strong id="jr-di">0.10</strong></div>
+        <div><p>Miss rate</p><strong id="jr-ms">50%</strong></div>
+        <div><p>Old DI = R<sub>H</sub> − R<sub>M</sub></p><strong id="jr-od">+0.10</strong></div>
+      </div>
+
+      <p class="jr-read" id="jr-read"></p>
+      <p class="jr-sr" id="jr-live" aria-live="polite" aria-atomic="true"></p>
+
+      <p class="jr-foot">
+        <strong>How to read it.</strong> R<sub>H</sub> and R<sub>M</sub> count safe residents separately, so they
+        cannot say whether the same people are hit twice. That is fixed only by the joint state, which a coupled
+        hydrodynamic&ndash;water-quality model provides. R<sub>J</sub> is the share safe on both counts, DI is the
+        share a hydraulic assessment wrongly calls safe, and the miss rate is the share of the health problem that
+        a depth map misses. Ward A and Ward B come from a
+        100-year Yamuna flood simulation for Delhi. <strong>These values are preliminary and unpublished.</strong>
+        Climate Research and Water Lab (CRaWL), Department of Water Resources Development and Management, IIT Roorkee.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
   <div class="wrap">
     <div class="section-head"><h2>Workshops &amp; courses attended</h2></div>
     <ul class="timeline">
@@ -119,7 +179,7 @@
   </div>
 </section>
 
-<section class="section tint">
+<section class="section">
   <div class="wrap">
     <div class="section-head"><h2>Certifications</h2></div>
     <div class="cols">
@@ -181,7 +241,7 @@
       <h4>Resources</h4>
       <ul>
         <li><a href="research.html">Research &amp; HyEco</a></li>
-        <li><a href="training.html">Training &amp; Teaching</a></li>
+        <li><a href="training.html">Training, Teaching &amp; Tools</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="assets/cv/Rahul_Deopa_CV.pdf" target="_blank" rel="noopener">Curriculum vitae (PDF)</a></li>
         <li><a href="https://crawl-iitroorkee.github.io/" target="_blank" rel="noopener">CRaWL lab website</a></li>
@@ -206,13 +266,14 @@
   </div>
   <div class="wrap foot-bottom">
     <span>&copy; <span id="yr"></span> Rahul Deopa, IIT Roorkee. All rights reserved.</span>
-    <span>Last updated: November 2026</span>
+    <span>Last updated: December 2026</span>
     <span class="visits" id="visitCount" hidden></span>
   </div>
 </footer>
 
 <script src="assets/js/site-data.js"></script>
 <script src="assets/js/nav.js"></script>
+<script src="assets/js/joint-resilience.js"></script>
 <script src="assets/js/hero-particles.js"></script>
 <script src="assets/js/analytics.js"></script>
 <script src="assets/js/visit-count.js"></script>
